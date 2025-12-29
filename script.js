@@ -88,7 +88,7 @@ async function sendFirstMessage() {
             },
             body: JSON.stringify({
                 user_id: userId,
-                human_response: `hello my darling i am ${userName}.I miss you`
+                human_response: `I am ${userName}`
             })
         });
 
