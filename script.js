@@ -87,8 +87,10 @@ async function sendFirstMessage() {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                user_id: userId,
-                human_response: `I am ${userName}`
+                message: `I am ${userName}`,
+                conversation_id: userId,
+                max_tokens: 100,
+                temperature: 0.8
             })
         });
 
@@ -96,8 +98,8 @@ async function sendFirstMessage() {
 
         removeTypingIndicator();
 
-        if (data.status === 200 && data.ai_response) {
-            addMessage(data.ai_response, 'ai');
+        if (data.response) {
+            addMessage(data.response, 'ai');
         } else {
             addMessage("Hello! I'm your AI companion. How can I help you today?", 'ai');
         }
@@ -126,8 +128,10 @@ async function sendMessage(message) {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                user_id: userId,
-                human_response: message
+                message: message,
+                conversation_id: userId,
+                max_tokens: 100,
+                temperature: 0.8
             })
         });
 
@@ -135,8 +139,8 @@ async function sendMessage(message) {
 
         removeTypingIndicator();
 
-        if (data.status === 200 && data.ai_response) {
-            addMessage(data.ai_response, 'ai');
+        if (data.response) {
+            addMessage(data.response, 'ai');
         } else {
             showError('Unable to get response. Please try again.');
         }
